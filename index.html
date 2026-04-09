@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ══ AUTH GUARD — runs before anything renders ══ -->
+    <script src="credentials.js"></script>
+    <script>
+        (function authGuard() {
+            function getSession() {
+                try {
+                    const raw = sessionStorage.getItem('bsAuth');
+                    if (!raw) return null;
+                    const data = JSON.parse(raw);
+                    if (SESSION_TIMEOUT_MINUTES > 0) {
+                        const age = (Date.now() - data.loggedInAt) / 60000;
+                        if (age > SESSION_TIMEOUT_MINUTES) { sessionStorage.removeItem('bsAuth'); return null; }
+                    }
+                    return data;
+                } catch { return null; }
+            }
+            if (!getSession()) window.location.replace('login.html');
+        })();
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayut Studios | Price Calculator</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body class="dark-mode">
+
+    <!-- Starfield background -->
+    <div class="stars" id="starField"></div>
+
+    <!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
+    <aside class="sidebar">
+        <button id="themeBtn" class="btn-top" onclick="toggleTheme()" style="width:100%; margin-bottom:10px;">Light
+            Mode</button>
+
+        <div class="input-group">
+            <div class="section-title">Client Info</div>
+            <label>Client Name</label>
+            <input type="text" id="clientNameInput" placeholder="Enter name">
+        </div>
+
+        <div class="input-group">
+            <label>Client Email</label>
+            <input type="email" id="clientEmailInput" placeholder="Enter email">
+        </div>
+
+        <div class="input-group">
+            <label>Client Address</label>
+            <input type="text" id="clientAddressInput" placeholder="Enter address">
+        </div>
+
+        <div class="input-group">
+            <div class="section-title">Adjustments</div>
+            <label>Overall Discount (%)</label>
+            <input type="number" id="globalDiscountInput" value="0" step="0.5" oninput="render()">
+        </div>
+
+        <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--glass-border);">
+            <div class="section-title">Status</div>
+            <p id="status" style="font-size: 0.6rem; opacity: 0.5;">Connecting...</p>
+        </div>
+    </aside>
+
+    <!-- ══ MAIN CONTENT ══════════════════════════════════════════ -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-block">
+                <img src="Blogo.png" alt="Logo" style="height:40px" onerror="this.style.display='none'">
+                <h1 class="logo-text">Bayut Studios | Price Calculator</h1>
+            </div>
+            <div class="btn-header-group" style="display:flex; gap:10px; align-items:center;">
+                <span id="userBadge"
+                    style="font-size:0.65rem; font-weight:700; color:var(--sub-text); text-transform:uppercase; letter-spacing:1px;"></span>
+                <button class="btn-top" onclick="openProductList()"
+                    style="background:transparent; border:1px solid var(--primary); color:var(--primary);">Browse
+                    Products</button>
+                <button class="btn-top" onclick="generateInvoice()">Download PDF</button>
+                <button class="btn-top" onclick="logout()"
+                    style="background:transparent; border:1px solid rgba(255,75,75,0.5); color:#ff4b4b;"
+                    title="Sign Out">Sign Out</button>
+            </div>
+        </div>
+
+        <!-- Quote Builder -->
+        <div class="card builder-card">
+            <div class="section-title" style="margin-bottom:20px;">Quote Builder</div>
+            <div class="builder-row">
+                <div class="input-group">
+                    <label>Category</label>
+                    <select id="catSelect" onchange="updateProducts()">
+                        <option>Syncing...</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Product</label>
+                    <select id="prodSelect"></select>
+                </div>
+                <div class="input-group">
+                    <label>Units</label>
+                    <input type="number" id="unitInput" value="1" min="1">
+                </div>
+                <button class="btn-add" onclick="addToQuote()">Add to Quote</button>
+            </div>
+        </div>
+
+        <!-- Summary / Cart -->
+        <div class="card summary-card">
+            <div
+                style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; flex-wrap:wrap; gap:10px;">
+                <div class="section-title">Total Project Scope</div>
+                <div class="currency-switcher">
+                    <button id="btn-PKR" class="cur-pill active" onclick="setCurrency('PKR')">PKR</button>
+                    <button id="btn-USD" class="cur-pill" onclick="setCurrency('USD')">USD</button>
+                    <button id="btn-SAR" class="cur-pill" onclick="setCurrency('SAR')">SAR</button>
+                    <button id="btn-AED" class="cur-pill" onclick="setCurrency('AED')">AED</button>
+                </div>
+            </div>
+
+            <div id="cartList"></div>
+
+            <div id="valuationBox" style="display:none;" class="valuation-card">
+                <div class="section-title" style="margin-bottom:10px; border:none; padding:0;">Estimated Valuation</div>
+                <p id="mainTotal" class="total-val">PKR 0</p>
+                <p id="subTotals" style="opacity:0.7; font-size:1rem; margin-top:5px;"></p>
+                <p id="discountSummary"
+                    style="font-size:0.85rem; color:var(--primary); font-weight:700; margin-top:10px;"></p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Application Logic -->
+    <script src="main.js"></script>
+
+</body>
+
+</html>

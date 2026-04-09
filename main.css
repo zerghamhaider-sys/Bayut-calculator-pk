@@ -1,0 +1,312 @@
+/* ============================================================
+   BAYUT STUDIOS — PRICE CALCULATOR
+   Main Stylesheet
+   ============================================================ */
+
+/* --- Layout & Theme Variables --- */
+body {
+    transition: background-color 0.4s ease;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    box-sizing: border-box;
+    gap: 25px;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+body.dark-mode {
+    --primary: #37b36f;
+    --bg-color: #050505;
+    --panel-bg: rgba(20, 20, 20, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-color: white;
+    --input-bg: rgba(0, 0, 0, 0.6);
+    --sub-text: rgba(255, 255, 255, 0.6);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Montserrat', sans-serif;
+}
+
+body.light-mode {
+    --primary: #0d9488;
+    --bg-color: #f8fafc;
+    --panel-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --text-color: #0f172a;
+    --input-bg: #ffffff;
+    --sub-text: #475569;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    color: var(--text-color);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* --- Starfield Background --- */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body.light-mode .stars { display: none; }
+body.dark-mode .stars {
+    display: block;
+    background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: glisten var(--duration) infinite ease-in-out;
+}
+
+@keyframes glisten {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50%       { opacity: 0.7; transform: scale(1.2); }
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 260px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(30px);
+    border: 1px solid var(--glass-border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 30px;
+    height: calc(100vh - 50px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    position: sticky;
+    top: 25px;
+}
+
+/* --- Typography & Labels --- */
+.section-title {
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    border-left: 3px solid var(--primary);
+    padding-left: 10px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 0.6rem;
+    color: var(--sub-text);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input,
+select {
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-color);
+    padding: 12px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- Main Content --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+/* --- Buttons --- */
+.btn-top {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+}
+
+body.dark-mode .btn-top { color: black; }
+
+.btn-add {
+    background: var(--text-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+body.dark-mode .btn-add {
+    background: var(--primary);
+    color: black;
+}
+
+.btn-remove {
+    background: #ff4b4b;
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* --- Cards --- */
+.card {
+    background: var(--panel-bg);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 30px;
+}
+
+/* --- Quote Builder row --- */
+.builder-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 0.5fr 1fr;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+/* --- Quote / Cart Items --- */
+.quote-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.light-mode .quote-item { background: rgba(0, 0, 0, 0.02); }
+
+.qty-edit {
+    width: 65px !important;
+    padding: 5px !important;
+    text-align: center;
+    border-radius: 8px !important;
+    margin-left: 10px;
+    border: 1px solid var(--primary) !important;
+    background: var(--input-bg);
+    color: var(--text-color);
+}
+
+/* --- Valuation Box --- */
+.valuation-card {
+    background: linear-gradient(135deg, rgba(55, 179, 111, 0.1) 0%, rgba(0, 0, 0, 0.05) 100%);
+    border: 2px solid var(--primary);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: right;
+    margin-top: 10px;
+}
+
+.total-val {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Currency Switcher --- */
+.currency-switcher {
+    display: flex;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+    border: 1px solid var(--glass-border);
+}
+
+.cur-pill {
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    padding: 6px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 800;
+    transition: all 0.3s ease;
+    opacity: 0.6;
+}
+
+.cur-pill.active {
+    background: var(--primary);
+    color: white !important;
+    opacity: 1;
+}
+
+/* --- Responsive --- */
+@media screen and (max-width: 850px) {
+    body {
+        flex-direction: column;
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+        border-radius: 20px;
+        order: 2;
+    }
+
+    .main-content { order: 1; }
+
+    .builder-row { grid-template-columns: 1fr; }
+}
